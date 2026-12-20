@@ -3,8 +3,8 @@
   --pink: #ff91ca;
   --violet: #af91ff;
   --muted: #c3bbd1;
-  --motion: 850ms cubic-bezier(0.22, 0.74, 0.19, 1);
-  --fade: 520ms ease;
+  --motion: 1050ms cubic-bezier(0.36, 0.08, 0.12, 1);
+  --fade: 620ms ease;
   color: #faf6ff;
   background: var(--night);
   font-family: Arial, sans-serif;
@@ -143,11 +143,14 @@ section {
 .orb {
   --tint: var(--violet);
   border-radius: 50%;
-  border: 1px solid var(--tint);
+  border: 1px solid color-mix(in srgb, var(--tint) 62%, transparent);
+  box-shadow:
+    inset 0 0 50px #ffffff08,
+    0 0 55px #b287ff0d;
   background: radial-gradient(
     circle,
-    color-mix(in srgb, var(--tint) 12%, transparent),
-    color-mix(in srgb, var(--tint) 36%, transparent)
+    color-mix(in srgb, var(--tint) 7%, transparent),
+    color-mix(in srgb, var(--tint) 24%, transparent)
   );
   mix-blend-mode: screen;
   transition:
@@ -160,13 +163,14 @@ section {
 section {
   translate: -50% -50%;
   text-align: center;
-  line-height: 1.35;
+  line-height: 1.32;
+  text-wrap: balance;
   opacity: 0;
   transition: opacity var(--fade);
 }
 .visible {
   opacity: 1;
-  transition-delay: 390ms;
+  transition-delay: 540ms;
 }
 small {
   font-size: 0.75em;
@@ -176,7 +180,7 @@ small {
 strong {
   display: block;
   font:
-    italic 1.55em/1.1 'Times New Roman',
+    italic 1.65em/1.1 'Times New Roman',
     serif;
   margin: 0.32em 0;
 }
@@ -185,7 +189,20 @@ footer {
   letter-spacing: 0.025em;
   gap: 10px;
 }
-footer::before {
+footer span {
+  color: var(--pink);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+}
+section p {
+  margin: 0.52em 0 0;
+  color: #f0dff8;
+}
+section small {
+  color: #ebd5fa;
+}
+footer:not(:has(span))::before {
   content: '✧';
   color: var(--pink);
   font-size: 20px;
@@ -195,12 +212,30 @@ footer::before {
     min-height: 568px;
     grid-template-rows: 9% 1fr 9%;
   }
+  footer:has(span) {
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+    padding: 0 12px;
+  }
   nav,
   footer {
     font-size: 13px;
   }
   nav {
     gap: 10px;
+  }
+}
+@media (max-width: 365px), (max-height: 680px) {
+  section {
+    line-height: 1.2;
+  }
+  strong {
+    font-size: 1.4em;
+    margin: 0.2em 0;
+  }
+  section p {
+    margin-top: 0.3em;
   }
 }
 @media (prefers-reduced-motion: reduce) {

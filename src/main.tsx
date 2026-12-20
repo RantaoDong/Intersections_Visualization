@@ -6,44 +6,52 @@ import './style.css'
 
 // Preferred horizontal and vertical positions, type size and ink.
 const anchors: Record<Id, [number, number, number, number]> = {
-  photo: [22, 10, 32, 1],
-  desire: [48, 6, 46, 2],
-  adhd: [75, 11, 34, 0],
-  language: [11, 28, 34, 0],
-  queer: [35, 24, 55, 3],
-  tech: [60, 22, 32, 1],
-  body: [86, 30, 36, 2],
-  intimacy: [23, 43, 43, 2],
-  art: [50, 40, 58, 0],
-  neuro: [72, 45, 38, 1],
-  kink: [10, 61, 40, 1],
-  identity: [36, 57, 49, 0],
-  feminism: [60, 60, 46, 3],
-  cinema: [88, 63, 38, 0],
-  cs: [22, 78, 35, 0],
-  perception: [47, 75, 35, 1],
-  ace: [75, 79, 44, 2],
-  power: [34, 94, 37, 2],
-  consent: [58, 91, 32, 0],
-  creativity: [82, 96, 34, 1],
+  photo: [22, 12, 36, 1],
+  queer: [50, 6, 51, 2],
+  education: [79, 14, 37, 0],
+  kink: [11, 33, 44, 0],
+  neuro: [37, 27, 38, 0],
+  art: [68, 34, 54, 1],
+  feminism: [24, 50, 47, 2],
+  cinema: [85, 49, 42, 2],
+  cs: [53, 47, 37, 1],
+  care: [30, 72, 43, 1],
+  ace: [65, 68, 49, 0],
+  gender: [85, 82, 39, 1],
+  disability: [31, 88, 39, 0],
+  ecology: [56, 94, 43, 2],
 }
-const ids = Object.keys(anchors) as Id[]
+const desktop: Id[][] = [
+  ['photo', 'queer', 'education'],
+  ['kink', 'neuro', 'art'],
+  ['feminism', 'cs', 'cinema'],
+  ['care', 'ace'],
+  ['disability', 'ecology', 'gender'],
+]
+const mobile: Id[][] = [
+  ['photo', 'queer'],
+  ['kink', 'education'],
+  ['neuro', 'art'],
+  ['cinema', 'feminism'],
+  ['cs', 'care'],
+  ['gender', 'ace'],
+  ['disability', 'ecology'],
+]
+const ids = desktop.flat()
 const italic = new Set<Id>([
-  'desire',
   'queer',
-  'intimacy',
   'art',
   'feminism',
+  'care',
+  'ecology',
   'cinema',
-  'power',
-  'creativity',
 ])
 const theme = {
   ink: ['#f5edff', '#c6b7fc', '#ffbadb', '#ff94ca'],
-  faint: 0.085,
-  minimum: 0.34,
-  range: 0.61,
-  mobileScale: 0.57,
+  faint: 0.045,
+  minimum: 0.38,
+  range: 0.56,
+  mobileScale: 0.63,
   desktopScale: 1,
   selection: 1.07,
   maxDiameter: 660,
@@ -59,19 +67,18 @@ function width(id: Id, size: number) {
 
 function layout(w: number, h: number) {
   const narrow = w < 760
-  const rows = narrow ? 10 : 6
-  const step = h / rows
+  const bands = narrow ? mobile : desktop
+  const step = h / bands.length
   const scale = narrow
     ? theme.mobileScale
     : Math.min((theme.desktopScale * w) / 1280, step / 85, 1.4)
   const points = new Map<Id, { left: number; top: number; fontSize: number }>()
-  let index = 0
-  for (let r = 0; r < rows; r++) {
-    const count = narrow ? 2 : [3, 4, 3, 4, 3, 3][r]
-    const row = ids.slice(index, index + count)
-    index += count
+
+  for (let r = 0; r < bands.length; r++) {
+    const row = bands[r]
+    const count = row.length
     const sizes = row.map((id) => Math.round(anchors[id][2] * scale))
-    const gap = narrow ? 14 : 22
+    const gap = narrow ? Math.min(24, w * 0.055) : 32
     const available = w - gap * (count + 1)
     const fit = Math.min(
       1,
@@ -88,14 +95,14 @@ function layout(w: number, h: number) {
         halves.slice(i + 1).reduce((sum, v) => sum + 2 * v + gap, gap) -
         halves[i]
       const target = narrow
-        ? w * (0.24 + i * 0.51 + 0.075 * Math.sin(4 * r + i))
+        ? w * (0.24 + i * 0.51 + 0.105 * Math.sin(4 * r + i))
         : (w * x) / 100
       const left = Math.min(limit, Math.max(edge + halves[i], target))
       edge = left + halves[i] + gap
       // Keep a full touch target between adjacent bands even on short screens.
       const center = step * (r + 0.5)
       const drift = narrow
-        ? step * 0.14 * Math.cos(r * 3 + i * 3)
+        ? step * 0.19 * Math.cos(r * 2.2 + i * 3)
         : (h * y) / 100 - center
       const room = Math.max(0, (step - Math.max(46, 60 * scale)) / 2)
       const top = center + Math.max(-room, Math.min(room, drift))
@@ -131,7 +138,7 @@ function App() {
   const vertical = w < 760 || h < 440
   const d = Math.min(
     theme.maxDiameter,
-    vertical ? Math.min(w * 0.98, h / 1.44) : Math.min(w / 1.54, h),
+    vertical ? Math.min(w * 0.98, h / 1.27) : Math.min(w / 1.4, h),
   )
   return (
     <main onClick={back}>
@@ -160,7 +167,7 @@ function App() {
               width: d,
               height: d,
               opacity: b ? 1 : 0,
-              transform: `translate(-50%,-50%) translate${vertical ? 'Y' : 'X'}(${side * (b ? (vertical ? 21 : 26) : 40)}%) scale(${b ? 1 : 0.6})`,
+              transform: `translate(-50%,-50%) translate${vertical ? 'Y' : 'X'}(${side * (b ? (vertical ? 10 : 18) : 40)}%) scale(${b ? 1 : 0.6})`,
             }}
           />
         ))}
@@ -170,7 +177,7 @@ function App() {
             const active = selected.includes(id)
             const side = id === a ? -1 : 1
             const paired = b && active
-            const offset = side * d * (vertical ? 0.35 : 0.49)
+            const offset = side * d * (vertical ? 0.467 : 0.495)
             const label = Math.min(theme.labelSize, d * 0.076)
             const opacity =
               !a || active
@@ -206,7 +213,8 @@ function App() {
                   fontSize: paired
                     ? Math.min(
                         label,
-                        (label * d * (vertical ? 0.8 : 0.4)) / width(id, label),
+                        (label * d * (vertical ? 0.62 : 0.308)) /
+                          width(id, label),
                       )
                     : pos.fontSize,
                   fontStyle: italic.has(id) ? 'italic' : 'normal',
@@ -223,26 +231,38 @@ function App() {
           aria-live="polite"
           className={b ? 'visible' : ''}
           style={{
-            width: d * (vertical ? 0.72 : 0.41),
-            fontSize: Math.min(theme.noteSize, Math.max(14, d * 0.039)),
+            width: d * (vertical ? 0.75 : 0.5),
+            fontSize: Math.min(
+              theme.noteSize,
+              Math.max(14, d * (vertical ? 0.04 : 0.03)),
+            ),
           }}
         >
           {b && (
             <>
-              <small>{relation?.status ?? 'Unmapped'}</small>
+              <small>{relation?.lens ?? 'Unmapped'}</small>
               <strong>{relation?.keywords ?? 'To explore'}</strong>
               {relation?.explanation ??
                 'This intersection has yet to be explored.'}
+              {relation && <p>{relation.significance}</p>}
             </>
           )}
         </section>
       </div>
       <footer aria-live="polite">
-        {b
-          ? 'Tap outside to go back'
-          : a
-            ? 'Select another concept'
-            : 'Select a concept to begin'}
+        {b ? (
+          relation ? (
+            <>
+              <span>In practice</span> {relation.example}
+            </>
+          ) : (
+            'Tap outside to go back'
+          )
+        ) : a ? (
+          'Select another concept'
+        ) : (
+          'Select a concept to begin'
+        )}
       </footer>
     </main>
   )
