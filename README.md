@@ -1,7 +1,19 @@
 # Intersections
 
-项目理念与设计决策见 [PROJECT.md](PROJECT.md)，协作约定见 [AGENTS.md](AGENTS.md)。
+[Visit Intersections](https://rantaodong.github.io/Intersections_Visualization/) to explore the project.
 
-使用 Node.js 24 和 npm。首次运行执行 `npm ci`，然后执行 `npm run dev`。开发服务监听所有网络接口的 3000 端口，请在可信环境中使用。
+See [PROJECT.md](PROJECT.md) for design decisions and [AGENTS.md](AGENTS.md) for collaboration rules.
 
-运行 `npm run build` 检查类型并生成 dist 目录。运行 `npm run preview` 在本地预览构建结果。
+## Development
+
+Use Node.js 24 and npm. Run `npm ci` to install dependencies and `npm run dev` to start Vite. Open the project URL printed by Vite.
+
+Run `npm run build` to check types and build the site in `dist/`. Use `npm run preview` to inspect the production build locally.
+
+## Deployment
+
+In **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source. Leave the custom domain empty.
+
+Every push to `main` triggers [Deploy to GitHub Pages](https://github.com/RantaoDong/Intersections_Visualization/actions/workflows/pages.yml). The workflow publishes only the built files after a successful build. To redeploy manually, select **Run workflow** on `main`.
+
+Vite uses `/Intersections_Visualization/` as the base path to match the repository name. Update this path and the links above if the repository is renamed.

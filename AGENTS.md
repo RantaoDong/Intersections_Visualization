@@ -1,7 +1,9 @@
-# 协作规则
+# Collaboration rules
 
-- 开始前阅读 PROJECT.md。先讨论创意，得到用户明确确认后再实现。提案与已确认决定分开记录。
-- 每次只实现当前确认的范围。更新 PROJECT.md，说明重要决定及理由。
-- 保持 TypeScript 严格检查。按需引入 D3，避免 React 与 D3 同时修改同一组 DOM 节点。
-- 同时考虑鼠标、键盘和触摸输入，避免依赖悬停。保留浏览器缩放，动画尊重减少动态效果偏好。
-- 提交前运行 npm run build。界面改动需在桌面和手机触屏视口验证，说明测试范围及未验证项。
+- Read PROJECT.md before starting. Discuss creative ideas first and implement them only after explicit user approval.
+- Keep proposals separate from confirmed decisions. Record approved changes and their rationale in PROJECT.md.
+- Use English for documentation, interface text, comments and commit messages.
+- Keep TypeScript strict. Import D3 as needed and avoid having React and D3 manage the same DOM nodes.
+- Support mouse, keyboard and touch. Avoid hover-only controls, preserve browser zoom and respect reduced motion preferences.
+- Run `npm run build` before committing. Test UI changes in desktop and mobile touch viewports and report any gaps.
+- Keep assets compatible with the GitHub Pages project path. Every push to main publishes the site.

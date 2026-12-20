@@ -1,19 +1,14 @@
-# Intersections（暂定名）
+# Intersections (working title)
 
-探索不同概念之间的联系与交叉。长期目标是让读者借助可视化和交互，主动发现并理解这些关系。
+Intersections helps people discover how concepts relate and overlap through interactive visualization.
 
-## 已确认的范围
+## Confirmed decisions
 
-- 初始页面只展示项目名与简介，排版仅用于验证响应式布局。
-- 使用 React、TypeScript 和 Vite，兼顾桌面与手机触屏。
-- 已安装 D3.js 和类型声明。可按需使用 D3、内联 SVG 和自定义动画，目前没有加载图表或动画。
-- 当前为纯前端项目，无后端、账户系统和 AI API。
+- The initial page contains only the working title and a short introduction. Its layout is temporary and lets us test desktop and mobile displays.
+- React, TypeScript and Vite provide a static frontend. No backend, accounts or AI APIs are needed.
+- D3 and its type declarations are installed for future use with SVG and custom animation. The initial page loads no charts or animations.
+- Use English for project content. Publish the static build through GitHub Pages so updates to main are publicly accessible without a running development server.
 
-## 待讨论
+## Open questions
 
-概念内容、关系的表达方式、视觉风格、操作方式与动画均待确认。后续在这里记录确认后的决定及理由。
-
-## 本地开发
-
-使用 Node.js 24 和 npm。首次运行 npm ci，随后用 npm run dev 启动开发服务器。
-npm run build 执行类型检查并构建到 dist，npm run preview 可预览构建结果。
+The concepts, representation of relationships, visual style, interactions and animation remain open for discussion.

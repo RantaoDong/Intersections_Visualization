@@ -6,7 +6,7 @@ function App() {
   return (
     <main>
       <h1 lang="en">Intersections</h1>
-      <p>通过可视化与交互，探索不同概念之间的联系与交叉。</p>
+      <p>Explore how concepts connect and intersect through visualization and interaction.</p>
     </main>
   )
 }
